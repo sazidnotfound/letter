@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Letter for My love[Mehezabin]</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #f7d6e0;
+      --primary-dark: #f1bdd0;
+      --accent: #e45c8d;
+      --text: #5b3a42;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at top, #ffeef5 0%, #fbd7e3 55%, #f8ccd9 100%);
+      font-family: 'Montserrat', sans-serif;
+      color: var(--text);
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before,
+    body::after {
+      content: '';
+      position: fixed;
+      width: 520px;
+      height: 520px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 240, 246, 0.8), rgba(247, 198, 215, 0.2));
+      filter: blur(12px);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    body::before {
+      top: -180px;
+      left: -120px;
+      opacity: 0.75;
+      animation: glowDrift 16s ease-in-out infinite;
+    }
+
+    body::after {
+      bottom: -200px;
+      right: -140px;
+      opacity: 0.65;
+      animation: glowDrift 20s ease-in-out infinite reverse;
+    }
+
+    @keyframes glowDrift {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(30px, -20px, 0) scale(1.05); }
+    }
+
+    .hearts {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hearts span {
+      position: absolute;
+      display: inline-block;
+      color: rgba(228, 92, 141, 0.5);
+      font-size: 1.5rem;
+      animation: float 10s linear infinite;
+    }
+
+    .hearts span:nth-child(1) { left: 10%; animation-duration: 12s; font-size: 1.4rem; }
+    .hearts span:nth-child(2) { left: 30%; animation-duration: 10s; animation-delay: 1s; font-size: 1.8rem; }
+    .hearts span:nth-child(3) { left: 50%; animation-duration: 13s; animation-delay: 2.5s; font-size: 1.6rem; }
+    .hearts span:nth-child(4) { left: 70%; animation-duration: 9s; animation-delay: 3.5s; font-size: 2rem; }
+    .hearts span:nth-child(5) { left: 85%; animation-duration: 11s; animation-delay: 4.5s; font-size: 1.7rem; }
+    .hearts span:nth-child(6) { left: 20%; animation-duration: 14s; animation-delay: 5.5s; font-size: 2.1rem; }
+    .hearts span:nth-child(7) { left: 60%; animation-duration: 12s; animation-delay: 6.5s; font-size: 1.5rem; }
+
+    @keyframes float {
+      0% { transform: translateY(100vh) scale(0.9); opacity: 0; }
+      20% { opacity: 0.6; }
+      50% { opacity: 0.8; }
+      100% { transform: translateY(-20vh) scale(1.2); opacity: 0; }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 2.5rem;
+      max-width: 780px;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(12px);
+      border-radius: 28px;
+      box-shadow: 0 30px 70px rgba(194, 59, 111, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 2rem;
+      color: #c23b6f;
+      text-shadow: 0 4px 12px rgba(194, 59, 111, 0.25);
+    }
+
+    #open-letter {
+      display: none;
+    }
+
+    .envelope-wrapper {
+      display: inline-block;
+      width: 280px;
+      height: 185px;
+      margin: 0 auto;
+      perspective: 1200px;
+      cursor: pointer;
+      transition: transform 0.6s ease;
+    }
+
+    .envelope-wrapper:hover {
+      transform: translateY(-4px);
+    }
+
+    .envelope {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #ffe0ec, #f7c6da);
+      box-shadow: 0 18px 40px rgba(194, 59, 111, 0.25);
+      overflow: hidden;
+      transform-style: preserve-3d;
+      transition: transform 0.8s ease;
+    }
+
+    .envelope::before,
+    .envelope::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 14px;
+      pointer-events: none;
+    }
+
+    .envelope::before {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.5), rgba(253, 210, 225, 0.35));
+    }
+
+    .envelope::after {
+      background: radial-gradient(circle at top, rgba(255, 255, 255, 0.75), transparent 65%);
+      mix-blend-mode: soft-light;
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #f9b9d3, #fdd2e0);
+      clip-path: polygon(50% 0%, 100% 60%, 50% 100%, 0% 60%);
+      transform-origin: top center;
+      transform: rotateX(0deg);
+      transition: transform 0.9s ease, box-shadow 0.9s ease;
+      box-shadow: 0 20px 45px rgba(194, 59, 111, 0.25);
+      z-index: 3;
+      backface-visibility: hidden;
+    }
+
+    .envelope-front {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 70%;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(252, 210, 224, 0.9));
+      clip-path: polygon(0 0, 50% 65%, 100% 0, 100% 100%, 0 100%);
+      border-radius: 0 0 14px 14px;
+      z-index: 2;
+      box-shadow: inset 0 0 0 1px rgba(228, 92, 141, 0.12);
+    }
+
+    .envelope-inner {
+      position: absolute;
+      top: 18%;
+      left: 10%;
+      width: 80%;
+      height: 70%;
+      background: #fffdf6;
+      border-radius: 12px;
+      box-shadow: 0 16px 35px rgba(194, 59, 111, 0.22);
+      transform: translateY(18px);
+      transition: transform 0.8s ease, box-shadow 0.8s ease;
+      z-index: 1;
+    }
+
+    .envelope-message {
+      position: absolute;
+      bottom: 18%;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.4rem;
+      color: #c23b6f;
+      text-shadow: 0 8px 18px rgba(194, 59, 111, 0.25);
+      letter-spacing: 0.02em;
+      transition: opacity 0.5s ease, transform 0.5s ease;
+      z-index: 4;
+    }
+
+    #open-letter:checked + .envelope-wrapper .envelope {
+      transform: translateY(-20px) rotateX(12deg);
+    }
+
+    #open-letter:checked + .envelope-wrapper .envelope-flap {
+      transform: rotateX(-180deg);
+      box-shadow: 0 12px 35px rgba(194, 59, 111, 0.22);
+    }
+
+    #open-letter:checked + .envelope-wrapper .envelope-inner {
+      transform: translateY(-38px);
+      box-shadow: 0 26px 60px rgba(194, 59, 111, 0.25);
+    }
+
+    #open-letter:checked + .envelope-wrapper .envelope-message {
+      opacity: 0;
+      transform: translate(-50%, -12px);
+    }
+
+    .letter-container {
+      margin-top: 2.5rem;
+      max-height: 0;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: max-height 1.2s ease, opacity 0.8s ease, transform 0.8s ease;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    #open-letter:checked ~ .letter-container {
+      max-height: 1600px;
+      opacity: 1;
+      transform: translateY(0);
+      overflow: visible;
+      pointer-events: auto;
+    }
+
+    .paper {
+      background: rgba(255, 254, 249, 0.95);
+      border-radius: 18px;
+      padding: 2.4rem 3rem;
+      box-shadow: 0 25px 60px rgba(194, 59, 111, 0.2);
+      border: 1px solid rgba(228, 92, 141, 0.2);
+      text-align: left;
+      position: relative;
+      transform-origin: center top;
+    }
+
+    .paper::before {
+      content: '';
+      position: absolute;
+      top: 1.2rem;
+      left: 1.5rem;
+      right: 1.5rem;
+      border-top: 1px dashed rgba(228, 92, 141, 0.25);
+    }
+
+    .paper::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(circle at top, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0));
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .paper h2 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2.4rem;
+      margin-bottom: 1rem;
+      color: #d0487c;
+    }
+
+    .letter-text {
+      position: relative;
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.8rem;
+      line-height: 1.65;
+      overflow: hidden;
+      padding: 0.9rem 1.85rem 1rem 2.1rem;
+      margin: 0 -0.25rem;
+      border-radius: 20px;
+      background: linear-gradient(120deg, rgba(255, 254, 249, 0.92), rgba(255, 239, 246, 0.75));
+    }
+
+    .letter-text::after {
+      content: '';
+      position: absolute;
+      inset: -0.2rem;
+      background: linear-gradient(110deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.65) 45%, rgba(255, 255, 255, 0) 90%);
+      transform: translateX(-100%);
+      opacity: 0;
+    }
+
+    .letter-text p {
+      margin-bottom: 1.15rem;
+      opacity: 0;
+      transform: translateY(16px);
+      filter: blur(8px);
+    }
+
+    .letter-text p:last-child {
+      margin-bottom: 0;
+    }
+
+    @keyframes lineReveal {
+      0% {
+        opacity: 0;
+        transform: translate3d(-14px, 24px, 0) skewY(3deg);
+        filter: blur(8px);
+      }
+      55% {
+        transform: translate3d(6px, -6px, 0) skewY(0);
+        filter: blur(2px);
+      }
+      100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+        filter: blur(0);
+      }
+    }
+
+    @keyframes inkGleam {
+      0% {
+        transform: translateX(-110%);
+        opacity: 0;
+      }
+      30% {
+        opacity: 0.8;
+      }
+      60% {
+        opacity: 0.6;
+      }
+      100% {
+        transform: translateX(110%);
+        opacity: 0;
+      }
+    }
+
+    @keyframes paperReveal {
+      0% {
+        opacity: 0;
+        transform: translateY(30px) scale(0.96);
+        box-shadow: 0 0 0 rgba(194, 59, 111, 0);
+      }
+      60% {
+        opacity: 1;
+        transform: translateY(-8px) scale(1.005);
+        box-shadow: 0 32px 72px rgba(194, 59, 111, 0.26);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        box-shadow: 0 25px 60px rgba(194, 59, 111, 0.2);
+      }
+    }
+
+    @keyframes gleamHalo {
+      0% {
+        opacity: 0;
+        transform: translateX(-70%) scaleX(0.8);
+      }
+      40% {
+        opacity: 0.45;
+      }
+      100% {
+        opacity: 0;
+        transform: translateX(120%) scaleX(1.2);
+      }
+    }
+
+    #open-letter:checked ~ .letter-container .letter-text::after {
+      animation: inkGleam 3.2s ease 0.45s forwards;
+    }
+
+    #open-letter:checked ~ .letter-container .letter-text p {
+      animation: lineReveal 1.75s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+    }
+
+    #open-letter:checked ~ .letter-container .letter-text p:nth-child(1) { animation-delay: 0.4s; }
+    #open-letter:checked ~ .letter-container .letter-text p:nth-child(2) { animation-delay: 0.9s; }
+    #open-letter:checked ~ .letter-container .letter-text p:nth-child(3) { animation-delay: 1.4s; }
+    #open-letter:checked ~ .letter-container .letter-text p:nth-child(4) { animation-delay: 1.95s; }
+
+    #open-letter:checked ~ .letter-container .paper {
+      animation: paperReveal 1.4s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+    }
+
+    #open-letter:checked ~ .letter-container .paper::after {
+      animation: gleamHalo 2.6s ease-out 0.55s forwards;
+    }
+
+    .closing {
+      margin-top: 1.5rem;
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.6rem;
+      color: #bb3a68;
+    }
+
+    #surprise-toggle {
+      display: none;
+    }
+
+    .surprise-button {
+      margin-top: 2rem;
+      display: inline-block;
+      padding: 0.9rem 1.8rem;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ff9cbc, #f76fa1);
+      color: #fff;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .surprise-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 15px 30px rgba(194, 59, 111, 0.25);
+    }
+
+    .surprise-message {
+      margin-top: 1.2rem;
+      font-family: 'Dancing Script', cursive;
+      font-size: 2rem;
+      color: #d0487c;
+      opacity: 0;
+      max-height: 0;
+      overflow: hidden;
+      transition: opacity 0.6s ease, max-height 0.6s ease;
+    }
+
+    #surprise-toggle:checked + .surprise-button + .surprise-message {
+      opacity: 1;
+      max-height: 200px;
+    }
+
+    .button-row {
+      margin-top: 2.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .quiz-link {
+      background: linear-gradient(135deg, #f76fa1, #ff9cbc);
+    }
+
+    .memory-link {
+      background: linear-gradient(135deg, #ffa9d0, #fdd1e0);
+    }
+
+    footer {
+      position: absolute;
+      bottom: 1.5rem;
+      font-size: 0.9rem;
+      color: rgba(91, 58, 66, 0.8);
+      text-align: center;
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 1.5rem;
+      }
+
+      h1 {
+        font-size: 2rem;
+      }
+
+      .envelope {
+        width: 200px;
+        height: 130px;
+      }
+
+      .paper {
+        padding: 1.8rem;
+      }
+
+      .paper h2 {
+        font-size: 2rem;
+      }
+
+      .letter-text {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts">
+    <span>❤</span>
+    <span>💗</span>
+    <span>💞</span>
+    <span>💕</span>
+    <span>💖</span>
+    <span>💘</span>
+    <span>💝</span>
+  </div>
+
+  <div class="container">
+    <h1>Letter for My Love</h1>
+    <input type="checkbox" id="open-letter">
+    <label class="envelope-wrapper" for="open-letter" title="Open our love letter">
+      <div class="envelope">
+        <div class="envelope-flap"></div>
+        <div class="envelope-inner"></div>
+        <div class="envelope-front"></div>
+        <span class="envelope-message">Click to open 💌</span>
+      </div>
+    </label>
+
+    <div class="letter-container">
+      <div class="paper">
+        <h2>My Dearest Mehezabin,</h2>
+        <div class="letter-text">
+         <p>From the moment you came into my life, everything felt softer and brighter. You’ve become the calm to my heart and the smile I look for every day. Being with you feels like home — safe, warm, and filled with love I never knew I needed. You make my world better in every way. ❤️</p>
+
+         <p>Sometimes we have small arguments, and I really don’t like that. It makes me sad when things aren’t right between us. But even in those moments, my love for you stays the same — strong and unshaken. You mean more to me than any disagreement ever could.</p>
+
+         <p>Even though we’re far from each other, I wait for you just like you wait for me. The distance is hard, but it only makes me love you more. I think about you every day and keep counting the days until I can finally hold you close again. 💞</p>
+
+         <p>I want you more than you know. I want your laughter, your warmth, your love — every part of you. No matter what happens, I want us, always and forever. 💖</p>
+</div>
+
+        <p class="closing">Always and forever, <br>Sazid</p>
+
+        <input type="checkbox" id="surprise-toggle">
+        <label for="surprise-toggle" class="surprise-button">Click for a surprise 💝</label>
+        <div class="surprise-message">I love you more than words can ever say.</div>
+        <div class="button-row">
+          <a href="memories.html" class="surprise-button memory-link">Click for a surprise photo ✨</a>
+          <a href="quiz.html" class="surprise-button quiz-link">Play our cute quiz 💞</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>Made with ❤️ by Sazid for Mehezabin, 2025</footer>
+</body>
+</html>
+

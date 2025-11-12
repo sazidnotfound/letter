@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cute Mini Quiz for Mehezabin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #f8ccda;
+      --accent: #e45c8d;
+      --text: #5b3a42;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at top, #ffeef8 0%, #fbdbe8 45%, #f7c6da 100%);
+      font-family: 'Montserrat', sans-serif;
+      color: var(--text);
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before,
+    body::after {
+      content: '';
+      position: fixed;
+      width: 520px;
+      height: 520px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 240, 246, 0.8), rgba(247, 198, 215, 0.2));
+      filter: blur(12px);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    body::before {
+      top: -160px;
+      left: -120px;
+      opacity: 0.75;
+      animation: glowDrift 16s ease-in-out infinite;
+    }
+
+    body::after {
+      bottom: -180px;
+      right: -140px;
+      opacity: 0.65;
+      animation: glowDrift 20s ease-in-out infinite reverse;
+    }
+
+    @keyframes glowDrift {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(30px, -20px, 0) scale(1.05); }
+    }
+
+    .float-hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .float-hearts span {
+      position: absolute;
+      display: inline-block;
+      color: rgba(228, 92, 141, 0.55);
+      font-size: 1.7rem;
+      animation: drift 12s linear infinite;
+    }
+
+    .float-hearts span:nth-child(1) { left: 12%; animation-duration: 13s; font-size: 1.5rem; }
+    .float-hearts span:nth-child(2) { left: 28%; animation-duration: 10s; animation-delay: 1s; font-size: 1.9rem; }
+    .float-hearts span:nth-child(3) { left: 46%; animation-duration: 12s; animation-delay: 2.5s; font-size: 1.6rem; }
+    .float-hearts span:nth-child(4) { left: 63%; animation-duration: 9.5s; animation-delay: 3.2s; font-size: 2rem; }
+    .float-hearts span:nth-child(5) { left: 78%; animation-duration: 11s; animation-delay: 4.6s; font-size: 1.8rem; }
+    .float-hearts span:nth-child(6) { left: 90%; animation-duration: 13.5s; animation-delay: 5.2s; font-size: 2.1rem; }
+
+    @keyframes drift {
+      0% { transform: translateY(110vh) scale(0.85); opacity: 0; }
+      15% { opacity: 0.6; }
+      50% { opacity: 0.75; }
+      100% { transform: translateY(-20vh) scale(1.15); opacity: 0; }
+    }
+
+    .quiz-container {
+      position: relative;
+      z-index: 1;
+      width: min(92%, 860px);
+      padding: 2.5rem 3rem 3rem;
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(18px);
+      border-radius: 32px;
+      box-shadow: 0 35px 75px rgba(194, 59, 111, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 2.4rem;
+    }
+
+    header h1 {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(2.6rem, 5vw, 3.4rem);
+      color: #c23b6f;
+      margin-bottom: 0.8rem;
+    }
+
+    header p {
+      font-size: 1.05rem;
+      color: rgba(91, 58, 66, 0.85);
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.65rem 1.4rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.75);
+      color: #c23b6f;
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: 0 14px 28px rgba(194, 59, 111, 0.18);
+      margin-bottom: 1.2rem;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .back-link:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 34px rgba(194, 59, 111, 0.22);
+    }
+
+    .quiz-grid {
+      display: grid;
+      gap: 2.2rem;
+    }
+
+    .quiz-card {
+      position: relative;
+      padding: 2rem;
+      border-radius: 26px;
+      background: linear-gradient(155deg, rgba(255, 238, 248, 0.95), rgba(249, 201, 218, 0.65));
+      border: 1px solid rgba(228, 92, 141, 0.16);
+      box-shadow: 0 28px 60px rgba(194, 59, 111, 0.18);
+      overflow: hidden;
+    }
+
+    .quiz-card::before {
+      content: attr(data-label);
+      position: absolute;
+      top: 1.4rem;
+      right: 1.6rem;
+      font-size: 0.85rem;
+      letter-spacing: 0.12em;
+      color: rgba(194, 59, 111, 0.5);
+      text-transform: uppercase;
+    }
+
+    .quiz-card h2 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2.2rem;
+      color: #c23b6f;
+      margin-bottom: 0.6rem;
+    }
+
+    .quiz-card .question {
+      font-size: 1.1rem;
+      color: rgba(91, 58, 66, 0.85);
+      margin-bottom: 1.4rem;
+    }
+
+    .quiz-card input[type="radio"] {
+      display: none;
+    }
+
+    .quiz-card label {
+      display: block;
+      padding: 0.85rem 1.1rem;
+      margin-bottom: 0.75rem;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.82);
+      color: #c23b6f;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 12px 24px rgba(194, 59, 111, 0.16);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+
+    .quiz-card label:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 30px rgba(194, 59, 111, 0.2);
+    }
+
+    .quiz-card input[type="radio"]:checked + label {
+      background: linear-gradient(135deg, #ff9bc4, #f76fa0);
+      color: #fff;
+      transform: translateY(-3px);
+      box-shadow: 0 20px 40px rgba(194, 59, 111, 0.24);
+    }
+
+    .quiz-feedback {
+      margin-top: 1.3rem;
+      opacity: 0;
+      max-height: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s ease, max-height 0.6s ease, transform 0.6s ease;
+      color: #a43663;
+      font-size: 1.05rem;
+    }
+
+    .quiz-feedback figure {
+      margin: 0;
+      display: grid;
+      gap: 0.9rem;
+      justify-items: center;
+    }
+
+    .quiz-feedback img {
+      width: min(280px, 85%);
+      border-radius: 20px;
+      box-shadow: 0 28px 55px rgba(194, 59, 111, 0.24);
+      border: 3px solid rgba(255, 255, 255, 0.6);
+      object-fit: cover;
+      aspect-ratio: 3 / 4;
+    }
+
+    .quiz-feedback figcaption {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2.1rem;
+      color: #c23b6f;
+      text-align: center;
+    }
+
+    .quiz-feedback.note {
+      font-size: 0.98rem;
+      color: rgba(91, 58, 66, 0.75);
+      text-align: center;
+    }
+
+    #q1b:checked ~ .q1-feedback {
+      opacity: 1;
+      max-height: 600px;
+      transform: translateY(0);
+    }
+
+    #q1a:checked ~ .q1-hint,
+    #q1c:checked ~ .q1-hint {
+      opacity: 1;
+      max-height: 280px;
+      transform: translateY(0);
+    }
+
+    .q1-reminder {
+      margin-top: 1rem;
+      font-size: 0.95rem;
+      color: rgba(91, 58, 66, 0.7);
+    }
+
+    .option-two .floating-rewards {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.45s ease;
+    }
+
+    .option-two .floating-rewards span {
+      position: absolute;
+      font-size: 1.8rem;
+      opacity: 0;
+    }
+
+    .option-two .floating-rewards span:nth-child(1) { left: 18%; bottom: 18%; animation-delay: 0s; }
+    .option-two .floating-rewards span:nth-child(2) { left: 42%; bottom: 30%; animation-delay: 0.2s; }
+    .option-two .floating-rewards span:nth-child(3) { right: 18%; bottom: 20%; animation-delay: 0.35s; }
+    .option-two .floating-rewards span:nth-child(4) { left: 24%; top: 24%; animation-delay: 0.5s; }
+    .option-two .floating-rewards span:nth-child(5) { right: 26%; top: 20%; animation-delay: 0.65s; }
+
+    @keyframes heartBurst {
+      0% { transform: translateY(0) scale(0.6); opacity: 0; }
+      30% { opacity: 1; }
+      100% { transform: translateY(-80px) scale(1.2); opacity: 0; }
+    }
+
+    #q2b:checked ~ .floating-rewards {
+      opacity: 1;
+    }
+
+    #q2b:checked ~ .floating-rewards span {
+      animation: heartBurst 2.4s ease-in-out infinite;
+    }
+
+    #q2b:checked ~ .q2-feedback {
+      opacity: 1;
+      max-height: 300px;
+      transform: translateY(0);
+    }
+
+    #q2a:checked ~ .q2-hint,
+    #q2c:checked ~ .q2-hint {
+      opacity: 1;
+      max-height: 260px;
+      transform: translateY(0);
+    }
+
+    .option-three .quiz-feedback {
+      font-size: 1.1rem;
+    }
+
+    .option-three input[type="radio"]:checked ~ .q3-feedback {
+      opacity: 1;
+      max-height: 280px;
+      transform: translateY(0);
+    }
+
+    #q4c:checked ~ .q4-feedback {
+      opacity: 1;
+      max-height: 280px;
+      transform: translateY(0);
+    }
+
+    footer {
+      margin-top: 2.4rem;
+      text-align: center;
+      font-size: 0.9rem;
+      color: rgba(91, 58, 66, 0.75);
+    }
+
+    @media (max-width: 720px) {
+      .quiz-container {
+        padding: 2.2rem 1.8rem 2.6rem;
+      }
+
+      .quiz-card {
+        padding: 1.6rem 1.4rem;
+      }
+
+      .quiz-card label {
+        font-size: 0.95rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="float-hearts">
+    <span>💗</span>
+    <span>💖</span>
+    <span>💘</span>
+    <span>💞</span>
+    <span>💕</span>
+    <span>💝</span>
+  </div>
+
+  <main class="quiz-container">
+    <header>
+      <a href="index.html" class="back-link">← Back to the love letter</a>
+      <h1>💞 Cute Mini Quiz Ideas</h1>
+      <p>Pick a question, tap the answer, and soak up a little extra love.</p>
+    </header>
+
+    <div class="quiz-grid">
+      <section class="quiz-card option-one" data-label="Option 1">
+        <h2>"Who Wins?"</h2>
+        <p class="question">Who’s the most beautiful person in the world?</p>
+
+        <input type="radio" name="q1" id="q1a">
+        <label for="q1a">A) Some random celebrity</label>
+
+        <input type="radio" name="q1" id="q1b">
+        <label for="q1b">B) You 😘</label>
+
+        <input type="radio" name="q1" id="q1c">
+        <label for="q1c">C) No one compares</label>
+
+        <div class="quiz-feedback q1-feedback">
+          <figure>
+            <img src="images/she.jpg" alt="My heart's favorite person">
+            <figcaption>It’s obviously you. Always you. 💕</figcaption>
+          </figure>
+          <p class="q1-reminder">(Feel free to replace this photo with your own sweetest selfie together!)</p>
+        </div>
+        <div class="quiz-feedback q1-hint">Sweet guess, but you know the crown only fits you. Try again, my beautiful one. 💘</div>
+      </section>
+
+      <section class="quiz-card option-two" data-label="Option 2">
+        <h2>"Guess the Answer"</h2>
+        <p class="question">Who makes my heart skip a beat? 💓</p>
+
+        <input type="radio" name="q2" id="q2a">
+        <label for="q2a">A) Pizza</label>
+
+        <input type="radio" name="q2" id="q2b">
+        <label for="q2b">B) You, obviously</label>
+
+        <input type="radio" name="q2" id="q2c">
+        <label for="q2c">C) My phone</label>
+
+        <div class="quiz-feedback q2-feedback">Correct. Now accept these floating hearts as my official proof. 💓</div>
+        <div class="quiz-feedback q2-hint">Nope, my heart only does that flutter for you. Give it another go? 💞</div>
+        <div class="floating-rewards">
+          <span>💗</span>
+          <span>💞</span>
+          <span>💖</span>
+          <span>💘</span>
+          <span>💝</span>
+        </div>
+      </section>
+
+      <section class="quiz-card option-three" data-label="Option 3">
+        <h2>"Truth or Truth 😏"</h2>
+        <p class="question">Do I love you?</p>
+
+        <input type="radio" name="q3" id="q3a">
+        <label for="q3a">A) Yes</label>
+
+        <input type="radio" name="q3" id="q3b">
+        <label for="q3b">B) Of course</label>
+
+        <input type="radio" name="q3" id="q3c">
+        <label for="q3c">C) Forever</label>
+
+        <div class="quiz-feedback q3-feedback">Whichever one you pick, you’re absolutely right. I love you in every possible way. 💖</div>
+      </section>
+
+      <section class="quiz-card option-four" data-label="Option 4">
+        <h2>"The Impossible Question"</h2>
+        <p class="question">How many times do I think of you a day?</p>
+
+        <input type="radio" name="q4" id="q4a">
+        <label for="q4a">A) 10 times</label>
+
+        <input type="radio" name="q4" id="q4b">
+        <label for="q4b">B) 100 times</label>
+
+        <input type="radio" name="q4" id="q4c">
+        <label for="q4c">C) Every second 💖</label>
+
+        <div class="quiz-feedback q4-feedback">You guessed it—every single heartbeat is a reminder of you. 💗</div>
+      </section>
+    </div>
+
+    <footer>Made with endless love by Sazid for Mehezabin</footer>
+  </main>
+</body>
+</html>
+

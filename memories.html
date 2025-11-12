@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Photo Memories</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 4rem 1.5rem;
+      background: radial-gradient(circle at top, #ffeef8 0%, #fbdbe8 40%, #f7c6da 100%);
+      font-family: 'Montserrat', sans-serif;
+      color: #5b3a42;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before,
+    body::after {
+      content: '';
+      position: fixed;
+      width: 520px;
+      height: 520px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 240, 246, 0.85), rgba(247, 198, 215, 0.25));
+      filter: blur(14px);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    body::before {
+      top: -200px;
+      left: -140px;
+      animation: glowDrift 18s ease-in-out infinite;
+    }
+
+    body::after {
+      bottom: -220px;
+      right: -160px;
+      animation: glowDrift 22s ease-in-out infinite reverse;
+    }
+
+    @keyframes glowDrift {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(30px, -20px, 0) scale(1.06); }
+    }
+
+    .floating-hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .floating-hearts span {
+      position: absolute;
+      display: inline-block;
+      color: rgba(228, 92, 141, 0.55);
+      font-size: 1.7rem;
+      animation: float 12s linear infinite;
+    }
+
+    .floating-hearts span:nth-child(1) { left: 10%; animation-delay: 0s; animation-duration: 14s; }
+    .floating-hearts span:nth-child(2) { left: 25%; animation-delay: 2s; animation-duration: 11s; font-size: 2rem; }
+    .floating-hearts span:nth-child(3) { left: 47%; animation-delay: 3.5s; animation-duration: 12s; }
+    .floating-hearts span:nth-child(4) { left: 63%; animation-delay: 1.2s; animation-duration: 10s; font-size: 1.9rem; }
+    .floating-hearts span:nth-child(5) { left: 78%; animation-delay: 4.5s; animation-duration: 13s; }
+    .floating-hearts span:nth-child(6) { left: 90%; animation-delay: 6s; animation-duration: 12.5s; font-size: 2.1rem; }
+
+    @keyframes float {
+      0% { transform: translateY(110vh) scale(0.85); opacity: 0; }
+      20% { opacity: 0.6; }
+      50% { opacity: 0.8; }
+      100% { transform: translateY(-20vh) scale(1.1); opacity: 0; }
+    }
+
+    .memory-card {
+      position: relative;
+      z-index: 1;
+      width: min(90%, 720px);
+      padding: 3rem;
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(16px);
+      border-radius: 32px;
+      box-shadow: 0 35px 75px rgba(194, 59, 111, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      text-align: center;
+    }
+
+    .memory-card h1 {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(2.8rem, 6vw, 3.5rem);
+      color: #c23b6f;
+      margin-bottom: 1.6rem;
+      text-shadow: 0 12px 28px rgba(194, 59, 111, 0.25);
+    }
+
+    .memory-list {
+      display: grid;
+      gap: 1.6rem;
+      margin-bottom: 2.4rem;
+    }
+
+    .memory-entry {
+      position: relative;
+      padding: 1.6rem;
+      border-radius: 26px;
+      background: linear-gradient(150deg, rgba(255, 238, 248, 0.9), rgba(249, 201, 218, 0.55));
+      border: 1px solid rgba(228, 92, 141, 0.2);
+      box-shadow: 0 26px 55px rgba(194, 59, 111, 0.18);
+      overflow: visible;
+    }
+
+    .memory-entry input {
+      display: none;
+    }
+
+    .memory-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      cursor: pointer;
+      padding: 0.35rem 0.2rem;
+      transition: transform 0.3s ease;
+    }
+
+    .memory-toggle:hover {
+      transform: translateY(-2px);
+    }
+
+    .memory-info {
+      text-align: left;
+    }
+
+    .memory-title {
+      display: block;
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(1.9rem, 4vw, 2.3rem);
+      color: #b33465;
+      letter-spacing: 0.02em;
+    }
+
+    .memory-subtitle {
+      display: block;
+      font-size: 0.95rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(91, 58, 66, 0.62);
+      margin-top: 0.25rem;
+    }
+
+    .toggle-icon {
+      font-size: 1.8rem;
+      transition: transform 0.4s ease;
+    }
+
+    .memory-photo {
+      margin-top: 1.4rem;
+      max-height: 0;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.6s ease, max-height 0.6s ease, transform 0.6s ease;
+    }
+
+    .memory-photo figure {
+      margin: 0;
+      display: grid;
+      gap: 0.9rem;
+      justify-items: center;
+    }
+
+    .memory-photo img {
+      width: min(360px, 90%);
+      border-radius: 22px;
+      box-shadow: 0 28px 65px rgba(194, 59, 111, 0.22);
+      border: 3px solid rgba(255, 255, 255, 0.65);
+      object-fit: cover;
+      aspect-ratio: 3 / 4;
+    }
+
+    .memory-caption {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(1.8rem, 4vw, 2.2rem);
+      color: #c23b6f;
+      text-align: center;
+    }
+
+    .memory-entry input:checked ~ .memory-photo {
+      max-height: 960px;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .memory-entry input:checked + label .toggle-icon {
+      transform: rotate(180deg);
+    }
+
+    .closing-line {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(2.1rem, 5.2vw, 2.7rem);
+      background: linear-gradient(120deg, #c23b6f, #f76fa1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 2.4rem;
+    }
+
+    .nav-links {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.7rem 1.6rem;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 600;
+      color: #fff;
+      background: linear-gradient(135deg, #f76fa1, #ff9cbc);
+      box-shadow: 0 18px 38px rgba(194, 59, 111, 0.22);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 22px 45px rgba(194, 59, 111, 0.25);
+    }
+
+    @media (max-width: 640px) {
+      .memory-card {
+        padding: 2.2rem 1.6rem 2.6rem;
+      }
+
+      .memory-item {
+        font-size: 1.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="floating-hearts">
+    <span>💗</span>
+    <span>💖</span>
+    <span>💞</span>
+    <span>💘</span>
+    <span>💕</span>
+    <span>💝</span>
+  </div>
+
+  <main class="memory-card">
+    <h1>Our Heartfelt Moments</h1>
+    <div class="memory-list">
+      <div class="memory-entry">
+        <input type="checkbox" id="memory-first">
+        <label class="memory-toggle" for="memory-first">
+          <span class="memory-info">
+            <span class="memory-title">Remember when we first met?</span>
+            <span class="memory-subtitle">Tap to reveal the spark</span>
+          </span>
+          <span class="toggle-icon">💗</span>
+        </label>
+        <div class="memory-photo">
+          <figure>
+            <img src="images/1st meet 2.jpg" alt="The moment we first met">
+            <figcaption class="memory-caption">I knew my world had changed the second our eyes met.</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="memory-entry">
+        <input type="checkbox" id="memory-dhaka">
+        <label class="memory-toggle" for="memory-dhaka">
+          <span class="memory-info">
+            <span class="memory-title">Remember our time in Dhaka?</span>
+            <span class="memory-subtitle">Tap to revisit the city glow</span>
+          </span>
+          <span class="toggle-icon">💞</span>
+        </label>
+        <div class="memory-photo">
+          <figure>
+            <img src="images/dhaka meet.jpg" alt="City lights reminding me of Dhaka">
+            <figcaption class="memory-caption">Every street felt like it belonged to us and our laughter.</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="memory-entry">
+        <input type="checkbox" id="memory-recent">
+        <label class="memory-toggle" for="memory-recent">
+          <span class="memory-info">
+            <span class="memory-title">Remember our recent moments?</span>
+            <span class="memory-subtitle">Tap to feel today’s warmth</span>
+          </span>
+          <span class="toggle-icon">💖</span>
+        </label>
+        <div class="memory-photo">
+          <figure>
+            <img src="images/recent.jpg" alt="Our newest memory together">
+            <figcaption class="memory-caption">They keep getting sweeter, just like you in my arms.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+    <p class="closing-line">My love will increase for you day by day. 💖</p>
+    <div class="nav-links">
+      <a href="index.html">← Back to the love letter</a>
+      <a href="quiz.html">Play the cute quiz 💞</a>
+    </div>
+  </main>
+</body>
+</html>
+
